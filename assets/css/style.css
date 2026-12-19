@@ -1,0 +1,50 @@
+body { font-family: Arial, sans-serif; }
+.sidebar-link { display:block; border-radius: .75rem; padding:.75rem 1rem; transition:background .2s; }
+.sidebar-link:hover { background:rgba(255,255,255,.1); }
+.sidebar-link.active { background:rgba(255,255,255,.15); }
+.btn-primary { display:inline-block; background:#243d35; color:white; padding:.75rem 1.25rem; border-radius:.75rem; font-size:.875rem; }
+.btn-primary:hover { background:#345548; }
+.btn-secondary { display:inline-block; border:1px solid #d6d3d1; padding:.75rem 1.25rem; border-radius:.75rem; font-size:.875rem; }
+.field-input { display:block; width:100%; margin-top:.35rem; border:1px solid #e7e5e4; border-radius:.75rem; padding:.75rem; background:white; }
+.field-input:focus { outline:2px solid #9ab3a5; border-color:#9ab3a5; }
+.stat-card { background:white; border:1px solid #e7e5e4; border-radius:1rem; padding:1.5rem; }
+.stat-card p { color:#78716c; font-size:.875rem; }
+.stat-card strong { display:block; margin-top:.75rem; font-family:Georgia,serif; font-size:2.25rem; font-weight:400; }
+.notice-success,.notice-error { padding:.8rem 1rem; border-radius:.75rem; margin-bottom:1rem; font-size:.875rem; }
+.notice-success { background:#f0fdf4; color:#166534; }
+.notice-error { background:#fef2f2; color:#991b1b; }
+
+
+/* Dialog popup konsisten untuk detail, peminjaman, dan konfirmasi keluar. */
+.modal-dialog { max-height: min(88vh, 760px); overflow: auto; border: 1px solid #e7e3da; }
+.modal-dialog::backdrop { background: rgba(20, 31, 26, .58); backdrop-filter: blur(3px); }
+.modal-dialog[open] { animation: modal-in .18s ease-out; }
+.modal-close { width: 2.25rem; height: 2.25rem; border-radius: 999px; background: #f3f1eb; color: #57534e; font-size: 1.5rem; line-height: 1; }
+.modal-close:hover { background: #e9e6dd; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Area akun dan tombol logout di bagian bawah sidebar */
+.sidebar-account-card { background:rgba(255,255,255,.075); border:1px solid rgba(255,255,255,.14); border-radius:1.1rem; padding:1rem; box-shadow:0 10px 24px rgba(0,0,0,.08); }
+.sidebar-avatar { width:2.55rem; height:2.55rem; flex:0 0 2.55rem; display:flex; align-items:center; justify-content:center; border-radius:.9rem; background:#e7e4d8; color:#243d35; font-family:Georgia,serif; font-size:1.15rem; font-weight:700; }
+.sidebar-logout { width:100%; display:flex; align-items:center; justify-content:center; gap:.6rem; border:1px solid rgba(255,255,255,.25); border-radius:.75rem; padding:.7rem .85rem; color:#fff; background:rgba(190,75,65,.18); font-size:.82rem; font-weight:600; transition:background .2s,border-color .2s,transform .2s; }
+.sidebar-logout:hover { background:rgba(190,75,65,.34); border-color:rgba(255,255,255,.4); transform:translateY(-1px); }
+
+
+/* Tata letak popup detail buku: ringkas, lebar, dan tidak memanjang. */
+.book-detail-dialog { max-height: 86vh; }
+.book-detail-content { max-height: 86vh; overflow-y: auto; }
+.book-detail-description p:last-child { max-width: 100%; overflow-wrap: anywhere; white-space: pre-line; }
+.book-detail-actions { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.book-staff-select { display: block; width: min(100%, 270px); }
+.book-detail-back { margin-left: auto; }
+@media (max-width: 560px) {
+  .book-detail-actions { align-items: stretch; }
+  .book-detail-actions > button, .book-staff-select { width: 100%; }
+  .book-detail-back { margin-left: 0; }
+}
+
+/* Susun tombol dan pilihan petugas secara vertikal; label hanya tampil di atas dropdown. */
+.book-detail-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.book-staff-select { display: block; width: min(100%, 100%); }
+.book-detail-back { margin-left: 0; }
+.book-detail-actions .book-staff-select select { width: 100%; }
